@@ -1,0 +1,9 @@
+# Store text with LF in the repo and check it out as LF on every OS.
+* text=auto eol=lf
+
+# cmd.exe parses batch files with CRLF only.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Model weights: byte-for-byte as copied.
+models/** -text

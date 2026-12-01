@@ -1,0 +1,52 @@
+--- a/selfplay/config.py
++++ b/selfplay/config.py
+@@ -43,6 +43,9 @@
+     w_timeout: float = 5.0
+     """Timeout: w_timeout * (0.5 * sign(dS) + 0.5 * tanh(dS / timeout_score_scale))."""
+     timeout_score_scale: float = 20000.0
++    timeout_win_scale: float = 1.0
++    """Multiplier on a *positive* timeout reward only (1 = unchanged; 6f section 28 uses 0.2).
++    A timeout loss keeps its full size, so sitting out the clock stops paying half a kill."""
+     w_g_over: float = 0.5
+     """Per second above the 9 G limit (the rule deducts 100 points/s)."""
+ 
+--- a/selfplay/env.py
++++ b/selfplay/env.py
+@@ -281,7 +281,8 @@
+             r -= rc.w_collision
+         elif res.reason == "timeout" or res.reason == "void":
+             ds = res.scores[L].s_total - res.scores[E].s_total
+-            r += rc.w_timeout * (0.5 * float(np.sign(ds)) + 0.5 * math.tanh(ds / rc.timeout_score_scale))
++            tr = rc.w_timeout * (0.5 * float(np.sign(ds)) + 0.5 * math.tanh(ds / rc.timeout_score_scale))
++            r += tr * rc.timeout_win_scale if tr > 0.0 else tr
+         elif res.winner == L:
+             # a win by "crash" is the enemy hitting the ground (the learner's own crash is a loss)
+             r += rc.w_win * (rc.enemy_crash_win_scale if res.reason == "crash" else 1.0)
+--- a/selfplay/train.py
++++ b/selfplay/train.py
+@@ -235,6 +235,8 @@
+     p.add_argument("--w-idle", type=float, default=0.0,
+                    help="RewardConfig.w_idle: per-second penalty while nobody is within idle_ata_deg of the other")
+     p.add_argument("--idle-ata-deg", type=float, default=30.0, help="RewardConfig.idle_ata_deg")
++    p.add_argument("--timeout-win-scale", type=float, default=1.0,
++                   help="RewardConfig.timeout_win_scale: multiplier on a positive timeout reward only (1 = unchanged)")
+     p.add_argument("--enemy-crash-win-scale", type=float, default=1.0,
+                    help="RewardConfig.enemy_crash_win_scale: share of w_win paid when the enemy hits the ground "
+                         "(sp-v5: 0)")
+@@ -273,7 +275,7 @@
+ # environment rules); a non-default value is ignored with a warning.
+ RESUME_IGNORED = ("n_steps", "gamma", "gae_lambda", "net", "round_seconds", "opening",
+                   "w_pursuit", "w_pos_dense", "pursuit_anneal_steps", "w_prox", "w_alt", "alt_threshold_m",
+-                  "w_kill", "w_idle", "idle_ata_deg", "opening_mix", "init_from",
++                  "w_kill", "w_idle", "idle_ata_deg", "timeout_win_scale", "opening_mix", "init_from",
+                   "enemy_crash_win_scale", "guard", "guard_floor_m", "guard_look_s")
+ 
+ 
+@@ -372,6 +374,7 @@
+                                 pursuit_anneal_steps=args.pursuit_anneal_steps, w_prox=args.w_prox,
+                                 w_alt=args.w_alt, alt_threshold_m=args.alt_threshold_m,
+                                 w_kill=args.w_kill, w_idle=args.w_idle, idle_ata_deg=args.idle_ata_deg,
++                                timeout_win_scale=args.timeout_win_scale,
+                                 enemy_crash_win_scale=args.enemy_crash_win_scale),
+             opponents=OpponentMix.parse(args.opp_mix),
+             round_seconds=args.round_seconds,

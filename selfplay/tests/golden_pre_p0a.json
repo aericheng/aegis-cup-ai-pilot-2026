@@ -1,0 +1,557 @@
+{
+ "_meta": {
+  "gymnasium": "1.0.0",
+  "note": "2026-11-11, recorded with the pre-P0-a code. Do not re-record to make a test pass.",
+  "numpy": "1.26.4",
+  "python": "3.10.20",
+  "selfplay_sources_sha256": {
+   "actions.py": "4dbff449fa05c1140130e06490d8ec141694e0b4c888b71b27b25413639e4340",
+   "config.py": "2754c52928788e79663bc80cace4421f6b4a98c1c383561b706a830342ddf942",
+   "env.py": "5fdad93b9b45ddde9a30a8b2f4c30ec0264cfbb7da25e648139c4a17b9231e0a",
+   "features.py": "c78f51799f7f37fc2c700fb5ca063543d426eaf6033c97d87a0ab9e30ced0f7d",
+   "guard.py": "4d8f6584d6a748536fe784c18c7b1f6c966cfa573e2aee1958dec21a79d617aa",
+   "holdout.py": "3e24326ca5719d99638c0baa67cd84574bbe3917788755a5dc6dc452b9dc4513",
+   "opponents.py": "8e8cf5931d40e81fc6f044c6c5de89cccb6ca4ab41509bd81814b069ad739058",
+   "policy.py": "c0aee7b21b27e26390adcd1d692d8848ba5172c69c0f0f552901456152052b5b",
+   "train.py": "d3833f682a005c679ad0a10cf022b8b87740c0f89e792108a4e38a06bf378976"
+  },
+  "stable_baselines3": "2.4.0",
+  "torch": "2.11.0+cu128"
+ },
+ "scenarios": {
+  "a_ctor_seed": {
+   "episodes": 4,
+   "opponent_groups": {
+    "a150": 3,
+    "dive_low": 1
+   },
+   "opponents": {
+    "a150": 3,
+    "dive_low": 1
+   },
+   "reasons": {
+    "timeout": 4
+   },
+   "resets": 4,
+   "sha256": "78ffc038e40cf16218dc4c1d664b2834dfe8d6c43aded881d9d21385ac70b7ef",
+   "steps": 1600,
+   "t_att_total_s": "0.0",
+   "total_reward": "-7.741897609610347"
+  },
+  "a_reseed_each": {
+   "episodes": 4,
+   "opponent_groups": {
+    "a150": 4
+   },
+   "opponents": {
+    "a150": 4
+   },
+   "reasons": {
+    "crash": 2,
+    "timeout": 2
+   },
+   "resets": 4,
+   "sha256": "1c6dac9fb7ce84a2b94e2f231cd62f526e7b31b835ab1d71f123094343ba38cd",
+   "steps": 1385,
+   "t_att_total_s": "0.0",
+   "total_reward": "-41.68112924204847"
+  },
+  "a_reset_seed_once": {
+   "episodes": 6,
+   "opponent_groups": {
+    "a150": 1,
+    "dive_low": 3,
+    "straight": 2
+   },
+   "opponents": {
+    "a150": 1,
+    "dive_low": 3,
+    "straight": 2
+   },
+   "reasons": {
+    "crash": 1,
+    "timeout": 5
+   },
+   "resets": 6,
+   "sha256": "6934f971ed053c815168202080fe3b22fc4c4a4bdffc79ca2c3e66bba0f0c279",
+   "steps": 2286,
+   "t_att_total_s": "0.0",
+   "total_reward": "-20.07289399654562"
+  },
+  "b_mix_pool": {
+   "episodes": 60,
+   "opponent_groups": {
+    "a150": 15,
+    "dive_low": 7,
+    "selfplay": 24,
+    "straight": 14
+   },
+   "opponents": {
+    "a150": 15,
+    "dive_low": 7,
+    "snap:snap_000000000001": 5,
+    "snap:snap_000000000002": 4,
+    "snap:snap_000000000003": 15,
+    "straight": 14
+   },
+   "reasons": {
+    "timeout": 60
+   },
+   "resets": 60,
+   "sha256": "9164c7320f6ab76c36a64836c0700b2835687dc56321417545a890189b3c055f",
+   "steps": 4800,
+   "t_att_total_s": "0.0",
+   "total_reward": "-4.131079062521271"
+  },
+  "b_mix_pool_simseed": {
+   "episodes": 40,
+   "opponent_groups": {
+    "a150": 10,
+    "dive_low": 3,
+    "selfplay": 15,
+    "straight": 12
+   },
+   "opponents": {
+    "a150": 10,
+    "dive_low": 3,
+    "snap:snap_000000000001": 2,
+    "snap:snap_000000000002": 2,
+    "snap:snap_000000000003": 11,
+    "straight": 12
+   },
+   "reasons": {
+    "timeout": 40
+   },
+   "resets": 40,
+   "sha256": "18f7a426a51945cafb08787becc9540daaabdcacbebaf74d660528a4970f12c9",
+   "steps": 3200,
+   "t_att_total_s": "0.0",
+   "total_reward": "-29.439633768212786"
+  },
+  "c_snapshot_stochastic_false": {
+   "episodes": 3,
+   "opponent_groups": {
+    "selfplay": 3
+   },
+   "opponents": {
+    "snap:snap_000000000002": 3
+   },
+   "reasons": {
+    "timeout": 3
+   },
+   "resets": 3,
+   "sha256": "3e0f49e466122e7066580579e91692eb292a26e9b3d16ba37dbd2bc78e7ee86a",
+   "steps": 600,
+   "t_att_total_s": "0.0",
+   "total_reward": "-7.245666347019238"
+  },
+  "c_snapshot_stochastic_true": {
+   "episodes": 3,
+   "opponent_groups": {
+    "selfplay": 3
+   },
+   "opponents": {
+    "snap:snap_000000000002": 3
+   },
+   "reasons": {
+    "timeout": 3
+   },
+   "resets": 3,
+   "sha256": "6baf2a76452ebc5daaae60104ee13273212afa9bbcfa1c5f849a1bae5791ef22",
+   "steps": 600,
+   "t_att_total_s": "0.0",
+   "total_reward": "2.464930990562522"
+  },
+  "d_a150": {
+   "episodes": 4,
+   "opponent_groups": {
+    "a150": 4
+   },
+   "opponents": {
+    "a150": 4
+   },
+   "reasons": {
+    "timeout": 4
+   },
+   "resets": 4,
+   "sha256": "8c86ff4b506d753dfef0d83ee5e763cdda7afeeb594c1776f90987b7a2cb2b3f",
+   "steps": 1000,
+   "t_att_total_s": "0.0",
+   "total_reward": "-8.45260692622032"
+  },
+  "d_dive_low": {
+   "episodes": 4,
+   "opponent_groups": {
+    "dive_low": 4
+   },
+   "opponents": {
+    "dive_low": 4
+   },
+   "reasons": {
+    "timeout": 4
+   },
+   "resets": 4,
+   "sha256": "db97282d39e17c50db72b52f9df9426109a266f80a178af236b975336b149c63",
+   "steps": 1000,
+   "t_att_total_s": "0.0",
+   "total_reward": "-8.942778811406964"
+  },
+  "d_straight": {
+   "episodes": 4,
+   "opponent_groups": {
+    "straight": 4
+   },
+   "opponents": {
+    "straight": 4
+   },
+   "reasons": {
+    "timeout": 4
+   },
+   "resets": 4,
+   "sha256": "96c19bfb7d5dec28baf14c038170f9c71c85686dcf9eac9097394b2b615e0ca7",
+   "steps": 1000,
+   "t_att_total_s": "0.0",
+   "total_reward": "9.93877369624084"
+  },
+  "e_opening_mix_forced_straight": {
+   "episodes": 0,
+   "openings": {
+    "defensive": 4,
+    "head_on": 2,
+    "host_1008": 11,
+    "offensive": 7
+   },
+   "opponent_groups": {
+    "straight": 24
+   },
+   "opponents": {
+    "straight": 24
+   },
+   "resets": 24,
+   "sha256": "03d4aa31439a8efc1ebdf814fbef34e8ffabb90ba427bc290d48f5486b764ceb",
+   "steps": 480,
+   "t_att_total_s": "0.0",
+   "total_reward": "-0.23913941983784556"
+  },
+  "e_opening_mix_stream": {
+   "episodes": 2,
+   "openings": {
+    "defensive": 4,
+    "head_on": 3,
+    "host_1008": 15,
+    "offensive": 8
+   },
+   "opponent_groups": {
+    "a150": 1,
+    "dive_low": 5,
+    "selfplay": 17,
+    "straight": 7
+   },
+   "opponents": {
+    "a150": 1,
+    "dive_low": 5,
+    "snap:snap_000000000001": 2,
+    "snap:snap_000000000002": 2,
+    "snap:snap_000000000003": 13,
+    "straight": 7
+   },
+   "reasons": {
+    "collision": 2
+   },
+   "resets": 30,
+   "sha256": "480f01a5ddaf0f0289a107b555fbe6cf52815084b6f4094b7d1f45e47da7cf9c",
+   "steps": 882,
+   "t_att_total_s": "0.9166666666666665",
+   "total_reward": "-29.9926477895619"
+  },
+  "f_guard_off": {
+   "episodes": 3,
+   "guard_ticks_last_dive_episode": {
+    "a": 0,
+    "b": 0
+   },
+   "opponent_groups": {
+    "a150": 1,
+    "dive_low": 3,
+    "selfplay": 5,
+    "straight": 2
+   },
+   "opponents": {
+    "a150": 1,
+    "dive_low": 3,
+    "snap:dive_snap": 2,
+    "snap:snap_000000000001": 1,
+    "snap:snap_000000000003": 2,
+    "straight": 2
+   },
+   "reasons": {
+    "crash": 3
+   },
+   "resets": 11,
+   "sha256": "9ea75983a49ce198c3557ab17aa1243c63a00a2340a8f9fe0e62e1d2ec1b2039",
+   "steps": 3164,
+   "t_att_total_s": "0.0",
+   "total_reward": "-14.085127848931968"
+  },
+  "f_guard_on": {
+   "episodes": 0,
+   "guard_ticks_last_dive_episode": {
+    "a": 596,
+    "b": 586
+   },
+   "opponent_groups": {
+    "a150": 1,
+    "dive_low": 3,
+    "selfplay": 5,
+    "straight": 2
+   },
+   "opponents": {
+    "a150": 1,
+    "dive_low": 3,
+    "snap:dive_snap": 2,
+    "snap:snap_000000000001": 1,
+    "snap:snap_000000000003": 2,
+    "straight": 2
+   },
+   "resets": 11,
+   "sha256": "27f9841232a6926b45ca3966b1bf23eefe5f72fa9d516d295a7c1f627f19f49e",
+   "steps": 5100,
+   "t_att_total_s": "0.0",
+   "total_reward": "-0.23182988099147317"
+  },
+  "g_enemy_crash_win_scale_0": {
+   "episodes": 3,
+   "opponent_groups": {
+    "selfplay": 3
+   },
+   "opponents": {
+    "snap:dive_snap": 3
+   },
+   "reasons": {
+    "crash": 3
+   },
+   "resets": 3,
+   "sha256": "4b36f4e09b0b5059908da5e2f7dfa12bee6f69a77e5b39497329ac5e98195e9d",
+   "steps": 713,
+   "t_att_total_s": "0.0",
+   "total_reward": "0.10268699048165719"
+  },
+  "g_enemy_crash_win_scale_1": {
+   "episodes": 3,
+   "opponent_groups": {
+    "selfplay": 3
+   },
+   "opponents": {
+    "snap:dive_snap": 3
+   },
+   "reasons": {
+    "crash": 3
+   },
+   "resets": 3,
+   "sha256": "c61eed93818821432d3529e9f73ec2c02cb5712103ff820225b97a136e4e63b3",
+   "steps": 713,
+   "t_att_total_s": "0.0",
+   "total_reward": "30.10268699048163"
+  },
+  "g_pfsp0": {
+   "episodes": 0,
+   "opponent_groups": {
+    "selfplay": 24
+   },
+   "opponents": {
+    "snap:snap_000000000001": 1,
+    "snap:snap_000000000002": 3,
+    "snap:snap_000000000003": 7,
+    "snap:snap_000000000004": 13
+   },
+   "resets": 24,
+   "sha256": "88246b55c0b430b80fe3666959c65d659a52c002897429ee6e084f063a4fed4b",
+   "steps": 600,
+   "t_att_total_s": "0.0",
+   "total_reward": "0.05775538696451781"
+  },
+  "g_pfsp1": {
+   "episodes": 0,
+   "opponent_groups": {
+    "selfplay": 24
+   },
+   "opponents": {
+    "snap:snap_000000000001": 4,
+    "snap:snap_000000000002": 6,
+    "snap:snap_000000000003": 1,
+    "snap:snap_000000000004": 13
+   },
+   "resets": 24,
+   "sha256": "ddc38e412792003bdecae48edaa284d623ebb0c6e3442c43e9fb7627abdf73e7",
+   "steps": 600,
+   "t_att_total_s": "0.0",
+   "total_reward": "-0.07358267342484874"
+  },
+  "h_spv5_full_env": {
+   "env_config_sha256": "f89bd5c04c78b5c8d50c7669766b3248fc5856ddebbb067e21d6336be5ad8491",
+   "episodes": 8,
+   "opponent_groups": {
+    "a150": 2,
+    "dive_low": 4,
+    "selfplay": 7,
+    "straight": 3
+   },
+   "opponents": {
+    "a150": 2,
+    "dive_low": 4,
+    "snap:snap_000000000001": 1,
+    "snap:snap_000000000002": 1,
+    "snap:snap_000000000003": 5,
+    "straight": 3
+   },
+   "reasons": {
+    "timeout": 8
+   },
+   "resets": 16,
+   "sha256": "cb32a393637be0b5bf9363301b03901f22686181078e248ce9496001a4b1ff65",
+   "steps": 6400,
+   "t_att_total_s": "0.0",
+   "total_reward": "-11.2968338946349"
+  },
+  "i_numpy_policy": {
+   "npz_keys": {
+    "relu": [
+     "act_b",
+     "act_w",
+     "activation",
+     "b0",
+     "b1",
+     "n_layers",
+     "nvec",
+     "w0",
+     "w1"
+    ],
+    "tanh": [
+     "act_b",
+     "act_w",
+     "activation",
+     "b0",
+     "b1",
+     "n_layers",
+     "nvec",
+     "w0",
+     "w1"
+    ]
+   },
+   "roundtrip_identical": true,
+   "sha256": "bafb465b11aba29ae688cae619a1aecd5b1b08d56c4a94a2cf3698b70d11e907"
+  },
+  "j_actions": {
+   "combos": 3168,
+   "curves": 3,
+   "sha256": "ce49cccc7e35f1cffcb934dea8b3dcc41d0054cf94a86992b53dcbb776707440"
+  },
+  "k_policy_agent": {
+   "agents": [
+    "det",
+    "stoch_seed9",
+    "curve1_round120"
+   ],
+   "sha256": "6337e9cb892c26505ad20406dbab7c9b0b5fadd1e1089504033cb8535c6a176b",
+   "ticks": 360
+  },
+  "k_policy_agent_guarded": {
+   "agents": [
+    "guarded_det",
+    "guarded_stoch_seed9",
+    "guarded_floor120_look4"
+   ],
+   "guard_ticks": {
+    "guarded_det": 80,
+    "guarded_floor120_look4": 80,
+    "guarded_stoch_seed9": 80
+   },
+   "sha256": "cc07e1ece488aa1dfa8d93d31b59506c28264cdcb54587163c75dfbada70952b",
+   "ticks": 360
+  },
+  "l_train_short": {
+   "episodes_csv_bytes": 1173,
+   "episodes_csv_rows": 4,
+   "num_timesteps": 1024,
+   "opponents": {
+    "a150": 1,
+    "dive_low": 2,
+    "snap:snap_000000000256": 1
+   },
+   "pool_snapshots": 5,
+   "sha256": "fbda4f4ad863865001f046eccc5dea37c754d91302d660b4dcaded1ba0a7de58"
+  },
+  "m_cone_time": {
+   "episodes": 18,
+   "openings": {
+    "defensive": 9,
+    "head_on": 9
+   },
+   "opponent_groups": {
+    "a150": 6,
+    "dive_low": 6,
+    "straight": 6
+   },
+   "opponents": {
+    "a150": 6,
+    "dive_low": 6,
+    "straight": 6
+   },
+   "reasons": {
+    "collision": 3,
+    "crash": 14,
+    "kill": 1
+   },
+   "resets": 18,
+   "sha256": "20a963eacd37e7ab67bca8761e5d94fa23952932f4b8c16f01338e6a32635bcf",
+   "steps": 6048,
+   "t_att_total_s": "16.249999999999993",
+   "total_reward": "-352.73497643175483"
+  },
+  "m_reward_all_terms": {
+   "episodes": 4,
+   "opponent_groups": {
+    "a150": 4
+   },
+   "opponents": {
+    "a150": 4
+   },
+   "reasons": {
+    "timeout": 4
+   },
+   "resets": 4,
+   "sha256": "6228ac3c195b13b5f28e9b1d3f548d31574c168ab477474d556f91d1753e0982",
+   "steps": 1200,
+   "t_att_total_s": "0.0",
+   "total_reward": "-11.796414940981563"
+  },
+  "m_terminal_reward_table": {
+   "episodes": 0,
+   "resets": 0,
+   "sha256": "cd444e5cef5c057cf73d1263f257144d99c0542f4aedcae09ffe4b31bae32b61",
+   "steps": 270,
+   "t_att_total_s": "0.0",
+   "total_reward": "0.0"
+  },
+  "n_holdout_agents": {
+   "episodes": 0,
+   "opponent_groups": {
+    "boom_zoom": 2,
+    "deck_bait": 2,
+    "evader": 2,
+    "turn_fighter": 2
+   },
+   "opponents": {
+    "boom_zoom": 2,
+    "deck_bait": 2,
+    "evader": 2,
+    "turn_fighter": 2
+   },
+   "resets": 8,
+   "sha256": "c9e450cac4e98ff44f15e55e15ef9de8e52e5961131ea3260f4086ee856e4235",
+   "steps": 2400,
+   "t_att_total_s": "0.0",
+   "total_reward": "-3.0464912714752437"
+  }
+ }
+}

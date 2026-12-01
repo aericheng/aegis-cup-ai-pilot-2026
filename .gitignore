@@ -1,0 +1,30 @@
+# environments / caches
+.venv/
+venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+
+# organiser materials (not redistributed): unpack the example package here yourself
+AirCombat_Train_Test/
+official/
+
+# generated output
+runs/
+selfplay/out/
+player/logs/
+tools/logs/
+
+# third-party models (not distributed)
+models/opponents/
+
+# Git Bash crash dumps / editor files
+*.stackdump
+.idea/
+.vscode/
+
+# player/player_bfm.py --stop-file clean-stop flag
+player/STOP

@@ -50,7 +50,7 @@ fresh verifier（opus，獨立腳本只讀 jsonl、`python -I`、不 import `run
 
 - 臂：`pc5/sp_arm_best.txt` sha256 `cc5981b68fadd60d3415f9c63ddc2c3fe212a88d3598bbd40ee8a71a2bda7886`；三個 jsonl 的 `arm_spec_sha16` `652c12d58a3ff21c`、`arm_impl` `arena.agents.bfm_v1`。
 - 鎖：pc5 `prereg_lock.sha256.txt`（53 檔，`lock=ok:8e7a58d16c4e`）在搜尋每段啟動與 select 時驗過；strong-pool `prereg_lock.sha256.txt`（sp-lock-1／2 rc 0）與 variant lock 3 檔（PREREG.md、sp_arm_best.txt、select_result.json）在 Tier 3 前後驗過。
-- 事故：11/01 02:22 driver 因主對話修改鎖內的 `arena/cli.py`、`tools/compare_agents.py`、`arena/agents/udp_bridge.py`（為接公開對手）而 lock mismatch 停機；還原後續跑。Tier 3 結束後（04:4x）三檔已重套修改；**若要再跑 strong-pool（P5b 等），需先還原三檔**。教訓已記 私人的教訓紀錄 2026-11-01 條。
+- 事故：11/01 02:22 driver 因主對話修改鎖內的 `arena/cli.py`、`tools/compare_agents.py`、`arena/agents/udp_bridge.py`（為接公開對手）而 lock mismatch 停機；還原後續跑。Tier 3 結束後（04:4x）三檔已重套修改；**若要再跑 strong-pool（P5b 等），需先還原三檔**。
 - 檔案：搜尋狀態 `pc5/state5/`（gens.jsonl 100 代＋start-val、best.json gen 55、mean_latest.json、state.json、launches.log）；select `pc5/select_result.json`、`select_console.txt`；Tier 3 `data/P5/{g2_e3,host_g2,g2_e1}.jsonl`、`gates.json|txt`、各階段 console；`sp_launches.log`。
 
 ## 6. 後續

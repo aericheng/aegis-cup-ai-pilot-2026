@@ -24,7 +24,7 @@
 5. U 組（只報告）：macro +2.31 pp [0, +4.63]。唯一 A150 落後的是 thr30_sac1008，47/48 vs 48/48。E1 全組相撞只有 1 次，發生在 B150 對 dir_M61a。自打（S 組）勝率 0.458 vs 0.438，兩臂相撞都是 0。C 組兩臂全勝，沒有旗標。
 
 ## 若使用者選 A150
-啟動換候選鏈（TASK-STATE 換候選段落）：preflight FINALS_CANDIDATE_SPEC、tests、`tools/make_launchers.py`、SOP 與 player 提示、筆電重驗、更新決賽前 routine `<routine-id>` 的 prompt，每步都由 verifier 驗收。備援順序要改成 A150 → B150 → M60L8 → ...（待使用者確認）。
+啟動換候選鏈（TASK-STATE 換候選段落）：preflight FINALS_CANDIDATE_SPEC、tests、`tools/make_launchers.py`、SOP 與 player 提示、筆電重驗，每步都由 verifier 驗收。備援順序要改成 A150 → B150 → M60L8 → ...（待使用者確認）。
 
 ## 決定（2026-10-25 晚）
 使用者授權主對話代為決定：**上場版改為 A150**，依據是預登記規則三條全過。備援順序改為 A150 → B150 → M60L8 → V1_BASE_0929b → bfm_v0 → straight。保留條件：11/01 賽制公告若為循環賽並看總分（kill 份量變大），重新評估 A150 vs B150。

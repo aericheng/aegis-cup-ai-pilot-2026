@@ -75,7 +75,6 @@
 
 - 11/18 13:55 啟動。10 條訓練 13:55 到 18:45，每條約 29 分鐘，訓練檢查全過。
 - 870 場 CPU 評估 11/18 18:45 到 11/19 09:32，沒有失敗、沒有重試。
-- 另一個每日排程工作（與本專案無關） 在訓練期間（11/18 13:55 到 18:47）依使用者指示停用，18:47 已恢復。
 - 獨立查核 5/5 通過：870 個結果檔齊全且格式正確、訓練符合設計、彙總檔逐格相符、判定與本報告的數字由查核者從原始檔重算後相符（p = 7012 ÷ 3,628,800）、設計書與腳本的最後修改時間（11/18 00:30）早於開跑。查核者指出的三處用語問題已在本報告修正。
 - 程式：串接腳本 `selfplay/gpu/chain_6f2.py`、分析腳本 `selfplay/gpu/analyze_6f_f2.py`。分析重跑方式（專案根目錄）：`.venv/Scripts/python.exe -I selfplay/gpu/analyze_6f_f2.py selfplay/out/gpu/eval6f2/eval_summary.json selfplay/out/gpu/eval6f/f0_analysis.json selfplay/out/gpu/eval6f2`。
 - 資料：訓練 `selfplay/out/gpu/train6f2/`，評估 `selfplay/out/gpu/eval6f2/`（`eval_summary.json`、`f2_analysis.json`）。

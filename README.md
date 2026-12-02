@@ -133,7 +133,7 @@ How to read this table:
 - "20k" and "46k" are two checkpoints of the public Korean PPO. "20k" was a training opponent, so the first two columns are training-distribution results.
 - Each "20k" cell is the range over three disjoint batches of 200 seeds (400 rounds each, both seats per seed).
 - The "46k" column is one 400-round exam, run once, on seeds not used for selection. It is a single opponent and a single exam. The 286 wins were 242 timeout wins, 43 kills and one enemy crash, against 45 losses by being shot down, so it is a win on points rather than air superiority.
-- The final model is one snapshot chosen from 15 by a rule fixed in advance and then confirmed on fresh seeds (600–799). On two later seed batches it kept its win rate against "20k" (89.5 % and 84.0 %) but missed the confirmation rule on the internal-yardstick criterion. It comes from one training seed; two reruns with other seeds passed the same confirmation on seeds 600–799, but only the last 15 M steps were rerun, and on the later seed batches the reruns did not pass it either.
+- The final model is one snapshot chosen from 15 by a rule fixed in advance and then confirmed on fresh seeds (600–799). On two later seed batches it kept its win rate against "20k" (89.5 % and 84.0 %) but missed the confirmation rule on the internal-yardstick criterion. It comes from one training seed; two reruns with other seeds passed the same confirmation on seeds 600–799, but only the stage after the 60 M checkpoint was rerun (15 M steps per rerun), and on three later seed batches (starting at seeds 800, 1000 and 1200) the reruns failed it in five of six checks (g3_s2 passed on seeds 800–999).
 - All figures use the deployed configuration (snapshot plus ground guard), fixed competition openings and argmax actions.
 
 ### What did not work
@@ -220,7 +220,7 @@ python selfplay/train.py --run smoke --total-steps 500000 --n-envs 16
 
 ## Use of AI assistance
 
-Much of the code, the experiment scripts and the documents here were written with an AI coding assistant (Claude) under my direction; the working documents refer to it as 「主對話」 and to its independent checking runs as `verifier`. The control laws of the rule-based controller are my own design, the decisions at each step were mine, and I am responsible for everything in this repository.
+Much of the code, the experiment scripts and the documents here were written with an AI coding assistant (Claude) under my direction; the working documents refer to it as 「主對話」 and to its independent checking runs as `verifier`. Most of the control laws of the rule-based controller are my own design, the decisions at each step were mine, and I am responsible for everything in this repository.
 
 ---
 

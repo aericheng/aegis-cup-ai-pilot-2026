@@ -67,7 +67,6 @@ B 各快照的勝率（%）。快照欄依序為 270.0M、276.0M、282.0M、288.
 - 11/17 14:53 啟動。回歸測試通過：關閉排程的 1,200 萬樣本短訓練（`REG_s5`），6.0M 與 12.0M 兩個快照與 `Q0_s5` 逐陣列相同。
 - 5 條訓練 14:54 到 17:17，每條約 28.5 分鐘，訓練檢查全過。每條在 270.0M 的快照與同種子的 A 逐位元組相同，最後快照不同；`progress.jsonl` 的學習率 573 列逐列符合公式。
 - 375 場 CPU 評估 17:17 到 23:13，沒有失敗、沒有重試。
-- 另一個每日排程工作（與本專案無關） 在訓練期間（14:53 到 17:18）依使用者指示停用，17:18 已恢復。
 - 獨立查核 5/5 通過：375 個結果檔齊全且格式正確、訓練符合設計、彙總檔逐格相符、本報告的判定與數字由查核者從原始檔重算後相符、設計書的門檻與分析腳本一致且設計書最後修改時間（10:32）早於訓練開始。
 - 程式：`selfplay/gpu/train_gpu.py` 的 `--lr-decay-start`（預設 −1 關閉）、串接腳本 `selfplay/gpu/chain_6f1.py`、分析腳本 `selfplay/gpu/analyze_6f_f1.py`。分析重跑方式（專案根目錄）：`.venv/Scripts/python.exe -I selfplay/gpu/analyze_6f_f1.py selfplay/out/gpu/eval6f/snapeval_summary.json selfplay/out/gpu/eval6f1/eval_summary.json selfplay/out/gpu/eval6f1`。
 - 資料：訓練 `selfplay/out/gpu/train6f/`，評估 `selfplay/out/gpu/eval6f1/`（`eval_summary.json`、`f1_analysis.json`）。

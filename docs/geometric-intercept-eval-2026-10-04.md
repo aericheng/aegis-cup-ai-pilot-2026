@@ -6,7 +6,7 @@
 
 - 每個對手各跑一次 `tools/eval_gate.py --candidate ... --baseline ... --opponents <opp> --distances 3000,6000,9000 --rounds 10 --seed 0 --out runs/eval-gi-1004-<opp>`，6 個 process 平行。結束時間 17:47，耗時約 31 分鐘。
 - 18 個對手 × 3 種距離 × 10 局 = 540 組配對局。arena 是目前版本：開局 CAS 340、角度正規化分母 90。
-- 第一次啟動在 17:13 全部失敗，原因是 `AirCombat_Train_Test/` 被清空（事故紀錄在 私人的教訓紀錄 2026-10-04）。從 `official/` 還原、42 個檔案 sha256 全部相同之後，才重新跑。
+- 第一次啟動在 17:13 全部失敗，原因是 `AirCombat_Train_Test/` 被清空。從 `official/` 還原、42 個檔案 sha256 全部相同之後，才重新跑。
 
 ## 2. 各對手結果（30 局合計；min_alt 單位 ft）
 

@@ -2,9 +2,13 @@
 
 Autonomous 1-v-1 air combat on the JSBSim F-16: a competition-faithful local arena, a rule-based dogfight controller, and a from-scratch self-play PPO pipeline with a GPU-batched flight simulator.
 
-Built for the 2026 神盾盃「AI 飛行員擂台賽」 (my translation: Aegis Cup "AI Pilot Arena"), organised by NCSIST, Taiwan, where team *Dogflight* reached the **round of 16**. The repository also documents the month of post-competition research that followed.
+Built for the **AI 飛行員擂台賽**, the AI air-combat event of the 2026 神盾盃國際邀請賽暨國防 AI 競賽, organised by 國家中山科學研究院 (NCSIST), Taiwan, where team *Dogflight* reached the **round of 16**. The event has no official English name; "Aegis Cup" and "AI Pilot Arena" in this repository are my own translations. The repository also documents the month of post-competition research that followed.
 
 > **Read this first.** The agent that flew in the finals was a *publicly released third-party PPO model* wrapped in my own integration and safety layer; it is credited below and is **not** redistributed here. The self-trained models described in this repository were built **after** the competition and never competed.
+
+https://github.com/user-attachments/assets/7c048cce-9ce9-46f7-9715-ac6224014a23
+
+*A 71-second overview (sound on). The match footage is the organiser's recording of the event; the first-person and replay shots are reconstructed from match telemetry and from local simulation. A 1080p copy is attached to the [showcase-video release](https://github.com/aericheng/aegis-cup-ai-pilot-2026/releases/tag/showcase-video).*
 
 ---
 
@@ -232,7 +236,7 @@ Original code in this repository is released under the MIT Licence (see `LICENSE
 
 ## 中文摘要
 
-這是我參加 2026 神盾盃「AI 飛行員擂台賽」（中科院主辦，JSBSim F-16 一對一空戰）的完整工作，以及賽後一個月的自訓研究。
+這是我參加「2026 神盾盃國際邀請賽暨國防 AI 競賽」的「AI 飛行員擂台賽」（國家中山科學研究院主辦，JSBSim F-16 一對一空戰）的完整工作，以及賽後一個月的自訓研究。
 
 - **比賽**：隊名 Dogflight，第一天兩輪皆 2–0 晉級，16 強賽 1–2 落敗（第 9–16 名）。**決賽上場的是韓國公開的 PPO 模型，加上我自己寫的整合層與防撞保護**；該模型沒有授權條款，本 repo 不含它的權重與轉接程式。
 - **本機競技場**：兩架 JSBSim 同步模擬，加上照公告實作、並與主辦方主機的對局紀錄比對過的裁判。

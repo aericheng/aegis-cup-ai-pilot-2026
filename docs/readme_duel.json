@@ -1,0 +1,18 @@
+{
+ "rounds": 50,
+ "seed": 0,
+ "model": "models/selfplay/g3_s0_snap_9M.npz",
+ "opponent": "bfm_v1",
+ "ppo_wins": 50,
+ "outcomes": {
+  "won because the opponent crashed": 4,
+  "won by kill": 4,
+  "won on points at timeout": 42
+ },
+ "shown_round": 20,
+ "shown_round_result": {
+  "winner": "a",
+  "reason": "kill",
+  "time_s": 64.5
+ }
+}

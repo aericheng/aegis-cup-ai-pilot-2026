@@ -10,6 +10,14 @@ https://github.com/user-attachments/assets/7c048cce-9ce9-46f7-9715-ac6224014a23
 
 *A 71-second overview (sound on). The match footage is the organiser's recording of the event; the first-person and replay shots are reconstructed from match telemetry and from local simulation. A 1080p copy is attached to the [showcase-video release](https://github.com/aericheng/aegis-cup-ai-pilot-2026/releases/tag/showcase-video).*
 
+![The final self-trained model against the rule-based BFM v1 controller: flight paths and separation in one round](docs/readme_duel.png)
+
+*The final self-trained model against my own rule-based controller (BFM v1), both from this repository. Over 50 rounds at seed 0 the model won all 50: 42 on points at timeout, 4 by kill and 4 because BFM v1 flew into the ground. The figure shows round 20, the first round that ended in a kill. With the organiser's package in place (see [Setup](#setup-for-registered-teams-who-have-the-organisers-package)), this reruns the 50 rounds and redraws the figure:*
+
+```bash
+python tools/make_readme_figure.py
+```
+
 ---
 
 ## At a glance
@@ -169,7 +177,7 @@ This describes the final research line (`selfplay/gpu/DESIGN-6f.md`); earlier ph
 ## Caveats
 
 - **Not runnable standalone.** The arena and everything built on it import the organiser's example package (`AirCombat_Train_Test/`, in particular its JSBSim wrapper), which was distributed to registered teams and is not redistributed here. The F-16 definition itself comes from the `jsbsim` 1.3.1 pip package.
-- **The headline numbers cannot be reproduced from this repository alone**, because the "20k" and "46k" opponents are not included.
+- **The headline numbers cannot be reproduced from this repository alone**, because the "20k" and "46k" opponents are not included. The one result that needs only this repository and the organiser's package is the match against BFM v1 shown under the video (`tools/make_readme_figure.py`; outcome counts in `docs/readme_duel.json`). BFM v1 is a much weaker opponent than "20k" or "46k", so that result says little about the model's strength.
 - `tests/test_host_parity.py` skips without my host recordings, which are not included. The GPU whole-duel validation needs reference recordings and two policy snapshots that are not included either.
 - The reward option added for G8 was reverted after the experiment was judged ineffective. It is kept as `selfplay/gpu/g8_timeout_win_scale.patch` and applies to the CPU training path only; the GPU reward code never implemented it.
 - With the organiser's package in place, 1,516 tests pass and 411 skip (measured on a copy without `.git`; a git checkout un-skips four tests that record the commit). The skips are tests that need files left out of this repository (recordings, match outputs, third-party models); the root `conftest.py` turns those missing-file failures into skips.

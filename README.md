@@ -258,4 +258,4 @@ Original code in this repository is released under the MIT Licence (see `LICENSE
 
 ## Author
 
-Cheng, Ming-Siang (鄭名翔), National Yang Ming Chiao Tung University.
+Cheng, Ming-Siang (鄭名翔), CS @ NYCU (Arete Honors), National Yang Ming Chiao Tung University.
